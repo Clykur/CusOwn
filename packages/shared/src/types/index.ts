@@ -169,15 +169,15 @@ export type Slot = {
 };
 
 export const createBookingSchema = z.object({
-  salon_id: z.string().uuid('Invalid salon ID'),
-  slot_id: z.string().uuid('Invalid slot ID'),
+  salon_id: z.guid('Invalid salon ID'),
+  slot_id: z.guid('Invalid slot ID'),
   customer_name: z.string().min(2, 'Customer name must be at least 2 characters').max(100),
   customer_phone: z
     .string()
     .min(10, 'Phone number must be at least 10 digits')
     .max(15, 'Phone number must be at most 15 digits')
     .regex(/^\+?[1-9]\d{1,14}$/, 'Invalid phone number format'),
-  service_ids: z.array(z.string().uuid()).max(10, 'At most 10 services per booking').optional(),
+  service_ids: z.array(z.guid()).max(10, 'At most 10 services per booking').optional(),
 });
 
 export type CreateBookingInput = z.infer<typeof createBookingSchema>;

@@ -78,7 +78,7 @@ const nextPublicSupabaseUrlSchema = IS_PRODUCTION
       trimmedOrUndefined,
       z
         .string({
-          required_error: 'NEXT_PUBLIC_SUPABASE_URL is required in production',
+          error: 'NEXT_PUBLIC_SUPABASE_URL is required in production',
         })
         .url()
     )
@@ -100,7 +100,7 @@ const nextPublicSupabaseAnonKeySchema = IS_PRODUCTION
       trimmedOrUndefined,
       z
         .string({
-          required_error: 'NEXT_PUBLIC_SUPABASE_ANON_KEY is required in production',
+          error: 'NEXT_PUBLIC_SUPABASE_ANON_KEY is required in production',
         })
         .min(1)
     )
@@ -125,7 +125,7 @@ const supabaseServiceRoleKeySchema = IS_PRODUCTION_SERVER_STRICT_SECRETS
       trimmedOrUndefined,
       z
         .string({
-          required_error: 'SUPABASE_SERVICE_ROLE_KEY is required in production',
+          error: 'SUPABASE_SERVICE_ROLE_KEY is required in production',
         })
         .min(1)
     )
@@ -153,7 +153,7 @@ const salonTokenSecretSchema = IS_PRODUCTION_SERVER_STRICT_SECRETS
       trimmedOrUndefined,
       z
         .string({
-          required_error: 'SALON_TOKEN_SECRET is required in production',
+          error: 'SALON_TOKEN_SECRET is required in production',
         })
         .min(1)
     )
@@ -178,7 +178,7 @@ const salonTokenSecretSchema = IS_PRODUCTION_SERVER_STRICT_SECRETS
 const cronSecretSchema = IS_PRODUCTION_SERVER_STRICT_SECRETS
   ? z.preprocess(
       trimmedOrUndefined,
-      z.string({ required_error: 'CRON_SECRET is required in production' }).min(1)
+      z.string({ error: 'CRON_SECRET is required in production' }).min(1)
     )
   : IS_PRODUCTION && !IS_SERVER_BUNDLE
     ? z.unknown().transform(() => '')
