@@ -228,11 +228,12 @@ export function SplashScreen() {
             A
           </span>
           <Image
-            src="/icons/Clykur Logo.svg"
+            src="/icons/clykur-splash-logo.png"
             alt="Clykur"
-            width={140}
-            height={140}
-            className={`h-28 w-28 sm:h-32 sm:w-32 ${isLanding ? 'brightness-0 invert opacity-90' : ''}`}
+            width={861}
+            height={577}
+            className="h-16 w-auto sm:h-20"
+            unoptimized
             priority
           />
           <span
